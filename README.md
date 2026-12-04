@@ -68,7 +68,7 @@ The report sources (LaTeX and the script that turns `results/modal/` into its nu
 - `results/modal/`: evaluation summaries and predictions by model, shared `gold.txt`, E1/E2 summaries (copied from the local `modal_pull/` export), E3–E5 results, the official-evaluator rescore, per-question verdicts with paired tests and the teacher-gap table (`perq/`), and GRPO training logs.
 - `notebooks/legacy_colab/` and `results/legacy_colab/`: original notebooks and their outputs.
 
-The old numbers in [notebooks/legacy_colab](notebooks/legacy_colab/) used evaluation prompts truncated at 1,536 tokens and are superseded by [report/main.pdf](report/main.pdf).
+The old numbers in [notebooks/legacy_colab](notebooks/legacy_colab/) are superseded by [report/main.pdf](report/main.pdf). With the same model and prompts, the Colab base run gave different answers from the Modal run on 566 of 1,034 dev questions. We first blamed prompt truncation at 1,536 tokens, but no dev prompt exceeds 312 tokens, so that explanation was wrong and the cause is unknown (report, Table 4).
 
 ## Next
 
