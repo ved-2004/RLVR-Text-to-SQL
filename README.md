@@ -70,13 +70,17 @@ The report sources (LaTeX and the script that turns `results/modal/` into its nu
 
 The old numbers in [notebooks/legacy_colab](notebooks/legacy_colab/) are superseded by [report/main.pdf](report/main.pdf). With the same model and prompts, the Colab base run gave different answers from the Modal run on 566 of 1,034 dev questions. We first blamed prompt truncation at 1,536 tokens, but no dev prompt exceeds 312 tokens, so that explanation was wrong and the cause is unknown (report, Table 4).
 
-## Next
+## Status
 
-E3 (style and sampling), E4 (alias neurons) and E5 (copying and removing parts of GRPO's weight change) results are in the report. E4 steering needs smaller doses.
+Paused on 2026-12-05. E3 (style and sampling), E4 (alias neurons) and E5 (copying and removing parts of GRPO's weight change) results are in the report. Open items, if the work is picked up again:
 
-1. Distill the 7B GRPO model into the 1.5B, then run GRPO on the distilled student.
-2. E5 follow-ups: undo each layer group from GRPO, copy in more of the top neurons, and score each E5 model with `per_question.py` for paired tests.
-3. More seeds with pinned library versions, then DAPO's dynamic sampling.
+1. Trace why the official Spider evaluator scores every model lower than the test-suite evaluator on the same databases (report, Appendix B).
+2. Recover the training seed from the saved training arguments on the Modal volume, and pin library versions in the training image.
+3. Extend pass@k beyond k = 8, to test the sharpening reading at the scale Yue et al. use.
+4. Make the reward's keyword filter match whole words, and check that every gold query earns reward 1 before training.
+5. Distill the 7B GRPO model into the 1.5B, then run GRPO on the distilled student.
+6. E5 follow-ups: score each E5 model with `per_question.py` for paired tests, and undo each layer group from GRPO. E4 steering needs smaller doses.
+7. More seeds, then DAPO's dynamic sampling.
 
 ## References
 
